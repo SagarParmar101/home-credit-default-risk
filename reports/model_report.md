@@ -15,6 +15,7 @@
 | LightGBM (+ SQL features) | 0.7769 ± 0.0029 | 0.554 | 0.268 | 0.415 |
 | LightGBM (+ SQL, excl. `CODE_GENDER`) | 0.7760 ± 0.0039 | — | 0.267 | — |
 | **Final model, hold-out (excl. `CODE_GENDER`)** | **0.7749** (95% CI `[0.7683, 0.7813]`) | **0.550** | **0.262** | **0.416** |
+A Kaggle late submission of the same specification refit on all labelled rows scored 0.7758 (private) and 0.7787 (public).
 
 Gini, PR-AUC, and KS for the CV models are computed on pooled out-of-fold predictions. The final hold-out ROC-AUC (0.7749) agrees with the CV result (0.7760 ± 0.0039) within ~0.001, well inside fold-to-fold variation, showing no sign of overfitting to the development data. A PR-AUC of 0.262 compares against a random-ranking baseline of 0.081, about 3.2× lift.
 
@@ -72,7 +73,7 @@ Predicted probabilities track observed default rates closely across deciles (fro
 - **Selection bias.** Only approved applicants have repayment outcomes. Performance on applicants who would have been rejected is unknown (the reject-inference problem), and some EDA patterns, such as the inverted-U in credit-to-income ratio, may reflect approval screening.
 - **Untuned hyperparameters.** The model uses sensible defaults rather than a leaderboard tuning or ensembling attempt; competition-winning solutions scored higher.
 - **Anonymised features.** The external scores (`EXT_SOURCE_1/2/3`) are opaque, so the strongest drivers cannot be audited for data quality or bias.
-- **One lender, one period.** There is no external validation yet beyond the hold-out (a late Kaggle submission is planned later).
+- **One lender, one period.** The only external check is a Kaggle late submission (private ROC-AUC 0.7758, public 0.7787), which agrees with the hold-out. It does not test out-of-time or out-of-lender generalisation.
 - **Early stopping on validation folds** makes CV slightly optimistic. The untouched hold-out provides the clean estimate, and it agrees.
 - **Fairness scope.** Model-stage auditing covered performance parity across gender and age; cutoff-level approval and equal-opportunity gaps at `PD < 0.14` are audited in `reports/business_layer.md`, though indirect proxy effects remain untested.
 

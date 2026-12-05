@@ -72,7 +72,7 @@ For business stakeholders who prefer operating on volume targets without profit 
 | 70% | 0.08 | 3.78 | 67.25 | 26.73 | 7.36 |
 
 Approving the safest **90%** of applicants avoids **35.3%** of defaults while turning away only **7.8%** of good customers; tightening to **85%** avoids **45.9%** of defaults at a cost of **12.3%** of good customers rejected.
-Because the **0.14** cutoff comes from the analytic break-even rule rather than tuning on the hold-out set, these policy metrics are not materially optimistic.
+The best cutoff on the hold-out grid (0.14) coincides with the analytic break-even PD (0.143), so the policy does not depend on hold-out tuning: applying the analytic rule directly gives essentially the same cutoff.
 
 ---
 

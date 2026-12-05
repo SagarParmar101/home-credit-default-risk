@@ -7,6 +7,7 @@ End-to-end analytics and ML project on the real, anonymised **Home Credit Defaul
 - The **SQL feature layer** built from six behavioural tables improved CV ROC-AUC by **+0.0103** (positive in all 5 folds) and PR-AUC by **+5% relative** over application data alone.
 - **Sensitive-feature decision:** Dropped `CODE_GENDER` from the final model after CV showed a negligible cost (`-0.0009` ROC-AUC).
 - **Well calibrated** (Brier 0.067), producing probabilities ready for expected-loss decisions, explained with SHAP and audited across gender and age groups.
+- **Independently validated:** a Kaggle late submission (same spec refit on all labelled rows) scored **private ROC-AUC 0.7758 / public 0.7787**, consistent with the hold-out (0.7749) and CV (0.7760).
 
 ## Business question
 A lender wants to approve more creditworthy applicants without raising defaults. Which applicants are risky, why, and where should the approval line sit?
@@ -30,13 +31,14 @@ Kaggle competition: *Home Credit Default Risk* (application tables plus bureau, 
 ![SHAP summary](figures/shap_summary.png)
 
 ## Results
-| Model | ROC-AUC (CV / Hold-out) | PR-AUC | KS |
+| Model | ROC-AUC | PR-AUC | KS |
 |---|---|---|---|
 | Logistic regression (all features) | 0.7625 ± 0.0032 | 0.249 | 0.391 |
 | LightGBM (application only) | 0.7666 ± 0.0033 | 0.254 | 0.397 |
 | LightGBM (+ SQL features) | 0.7769 ± 0.0029 | 0.268 | 0.415 |
 | LightGBM (+ SQL, excl. `CODE_GENDER`) | 0.7760 ± 0.0039 | 0.267 | — |
 | **Final model, hold-out (excl. `CODE_GENDER`)** | **0.7749** (95% CI 0.7683–0.7813) | **0.262** | **0.416** |
+| Kaggle late submission (refit on all labelled data) | 0.7758 private / 0.7787 public | — | — |
 
 Full hold-out metrics, calibration, fairness tables, and limitations: [`reports/model_report.md`](reports/model_report.md).
 
@@ -52,7 +54,7 @@ Full policy analysis, sensitivity grid, risk bands, and limitations: [`reports/b
 ## Repo structure
 ```text
 ├── notebooks/   01_data_audit, 02_eda_stats, 03_modelling, 04_business_layer
-├── src/         00_to_parquet.py, 01_build_features.py, prep.py
+├── src/         00_to_parquet.py, 01_build_features.py, 02_make_submission.py, prep.py
 ├── reports/     data_audit.md, eda_findings.md, model_report.md, business_layer.md, dashboard_data/
 ├── figures/     charts used in the reports
 ├── models/      trained model (joblib)
