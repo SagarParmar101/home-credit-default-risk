@@ -55,7 +55,7 @@ Under base-case assumptions (`MARGIN = 10%`, `LGD = 60%`):
 - **Optimal PD cutoff:** **`0.14`** (matching the theoretical `0.143` break-even PD)
 - **Approval rate:** **`84.1%`** of applicants
 - **Default rate among approved loans:** **`5.04%`** (down from `8.07%` when approving all)
-- **Defaults avoided vs. good customers rejected:** rejects roughly **`47.5%`** of all defaults while turning away roughly **`13.1%`** of good customers
+- **Defaults avoided vs. good customers rejected:** rejects **`47.49%`** of all defaults while turning away **`13.10%`** of good customers
 - **Economic lift:** **`+0.89%`** of total credit requested compared to approving everyone
 
 ### Assumption-Free Approval Trade-Off
@@ -72,6 +72,7 @@ For business stakeholders who prefer operating on volume targets without profit 
 | 70% | 0.08 | 3.78 | 67.25 | 26.73 | 7.36 |
 
 Approving the safest **90%** of applicants avoids **35.3%** of defaults while turning away only **7.8%** of good customers; tightening to **85%** avoids **45.9%** of defaults at a cost of **12.3%** of good customers rejected.
+Because the **0.14** cutoff comes from the analytic break-even rule rather than tuning on the hold-out set, these policy metrics are not materially optimistic.
 
 ---
 
@@ -103,7 +104,7 @@ Even though `CODE_GENDER` was excluded from the model, applying a single PD cuto
 | Male | 20,973 | 79.54 | 83.19 | 52.77 | 6.04 |
 
 - **Approval-rate ratio (lowest / highest):** **`0.920`** (`79.54% / 86.50%`)
-- **Equal-opportunity gap:** Creditworthy women are approved at `88.76%` vs. `83.19%` for creditworthy men (a `5.57` pp gap), reflecting higher average behavioural risk scores among male applicants and residual proxy correlations.
+- **Equal-opportunity gap:** Creditworthy women are approved at `88.76%` vs. `83.19%` for creditworthy men (a `5.57` pp gap). Men have a higher average predicted PD (`9.3%` vs. `7.3%`), in line with their higher observed default rate (`10.2%` vs. `7.0%`); which specific features drive the remaining gap was not analysed.
 
 ### By Age Band
 
@@ -116,7 +117,7 @@ Even though `CODE_GENDER` was excluded from the model, applying a single PD cuto
 | 60–70 | 7,154 | 94.93 | 95.82 | 21.76 | 4.18 |
 
 - **Approval-rate ratio (lowest / highest):** **`0.757`** (`71.83% / 94.93%`)
-- **Equal-opportunity gap:** Creditworthy applicants aged 20–30 are approved at `75.97%` compared with `95.82%` for ages 60–70—a `19.85` pp spread driven by thinner credit files and higher baseline default rates among younger borrowers.
+- **Equal-opportunity gap:** Creditworthy applicants aged 20–30 are approved at `75.97%` compared with `95.82%` for ages 60–70 (a `19.85` pp spread). Applicants aged 20–30 have the highest share without a bureau record (`19.5%`, vs. `12.8%–15.4%` in older bands) and the highest average predicted PD (`11.4%`, falling steadily to `4.8%` for ages 60–70), matching their higher observed default rate (`11.4%` vs. `5.1%`).
 - **Note on thresholds:** The common `0.80` ("four-fifths") ratio is an informal screening heuristic, not a legal compliance test. While gender (`0.920`) sits above `0.80`, the age ratio (`0.757`) falls below it and would warrant formal governance review, risk-based pricing/limit-sizing alternatives, or thin-file underwriting paths before real-world deployment.
 
 ---

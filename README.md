@@ -41,7 +41,7 @@ Kaggle competition: *Home Credit Default Risk* (application tables plus bureau, 
 Full hold-out metrics, calibration, fairness tables, and limitations: [`reports/model_report.md`](reports/model_report.md).
 
 ## Business layer
-- **Approval policy (illustrative 10% margin, 60% LGD):** Optimal PD cutoff of **`0.14`** approves **84.1%** of applicants, cutting approved default rate from **8.07% to 5.04%** (~47.5% of defaults avoided, ~13.1% of good customers rejected) for a **+0.89%** profit gain as a share of credit requested vs. approving everyone.
+- **Approval policy (illustrative 10% margin, 60% LGD):** Optimal PD cutoff of **`0.14`** approves **84.1%** of applicants, cutting approved default rate from **8.07% to 5.04%** (**47.5%** of defaults avoided, **13.1%** of good customers rejected) for a **+0.89%** profit gain as a share of credit requested vs. approving everyone.
 - **Risk banding & assumption-free trade-off:** Five monotonic bands separate default risk nearly **15×** (Band A `<3%`: **1.70%** observed default vs. Band E `15%+`: **25.17%**). Without profit assumptions, approving the safest **90%** avoids **35.3%** of defaults while rejecting only **7.8%** of good customers.
 - **Cutoff fairness (`PD < 0.14`):** Approval-rate ratio (lowest/highest) is **0.920** across gender (good customers approved: 88.8% F vs. 83.2% M) and **0.757** across age bands (76.0% for 20–30 vs. 95.8% for 60–70), highlighting the need for governance review and thin-file alternatives.
 
