@@ -74,7 +74,7 @@ Predicted probabilities track observed default rates closely across deciles (fro
 - **Anonymised features.** The external scores (`EXT_SOURCE_1/2/3`) are opaque, so the strongest drivers cannot be audited for data quality or bias.
 - **One lender, one period.** There is no external validation yet beyond the hold-out (a late Kaggle submission is planned later).
 - **Early stopping on validation folds** makes CV slightly optimistic. The untouched hold-out provides the clean estimate, and it agrees.
-- **Fairness scope.** Only gender and age were audited, and only for performance parity—not disparate impact at specific approval cutoffs or proxy effects.
+- **Fairness scope.** Model-stage auditing covered performance parity across gender and age; cutoff-level approval and equal-opportunity gaps at `PD < 0.14` are audited in `reports/business_layer.md`, though indirect proxy effects remain untested.
 
 ## 8. Next steps
 Cost-based approval threshold and risk bands (expected loss), a Power BI dashboard built on aggregated tables, an interactive Streamlit scoring app with SHAP explanations, and a late Kaggle submission as external validation.

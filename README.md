@@ -19,6 +19,7 @@ Kaggle competition: *Home Credit Default Risk* (application tables plus bureau, 
 2. **Feature layer** (`src/01_build_features.py`): DuckDB SQL aggregating 6 history tables to one row per applicant, with row-count assertions to prevent join explosions.
 3. **Statistical EDA** (`notebooks/02_eda_stats.ipynb`): segment default rates with Wilson 95% confidence intervals and effect sizes (Cramér's V, Mann-Whitney) instead of raw p-values.
 4. **Modelling** (`notebooks/03_modelling.ipynb`): logistic regression baseline, LightGBM with and without SQL features, sensitive-feature ablation (`CODE_GENDER`), hold-out evaluation, calibration, SHAP, and group performance-parity checks.
+5. **Business layer** (`notebooks/04_business_layer.ipynb`): expected-profit approval cutoff, margin/LGD sensitivity grid, five monotonic risk bands, cutoff fairness audit, and aggregated CSV exports (`reports/dashboard_data/`) for Power BI and Streamlit.
 
 ## Key findings
 - External credit scores are the strongest separators: default falls roughly four- to five-fold from the lowest to the highest score quintile.
@@ -40,13 +41,19 @@ Kaggle competition: *Home Credit Default Risk* (application tables plus bureau, 
 Full hold-out metrics, calibration, fairness tables, and limitations: [`reports/model_report.md`](reports/model_report.md).
 
 ## Business layer
-_Add after Step 6: the approval threshold, approval vs default trade-off, and risk bands, with the assumptions stated._
+- **Approval policy (illustrative 10% margin, 60% LGD):** Optimal PD cutoff of **`0.14`** approves **84.1%** of applicants, cutting approved default rate from **8.07% to 5.04%** (~47.5% of defaults avoided, ~13.1% of good customers rejected) for a **+0.89%** profit gain as a share of credit requested vs. approving everyone.
+- **Risk banding & assumption-free trade-off:** Five monotonic bands separate default risk nearly **15×** (Band A `<3%`: **1.70%** observed default vs. Band E `15%+`: **25.17%**). Without profit assumptions, approving the safest **90%** avoids **35.3%** of defaults while rejecting only **7.8%** of good customers.
+- **Cutoff fairness (`PD < 0.14`):** Approval-rate ratio (lowest/highest) is **0.920** across gender (good customers approved: 88.8% F vs. 83.2% M) and **0.757** across age bands (76.0% for 20–30 vs. 95.8% for 60–70), highlighting the need for governance review and thin-file alternatives.
+
+![Approval threshold trade-off](figures/threshold_tradeoff.png)
+
+Full policy analysis, sensitivity grid, risk bands, and limitations: [`reports/business_layer.md`](reports/business_layer.md).
 
 ## Repo structure
 ```text
-├── notebooks/   01_data_audit, 02_eda_stats, 03_modelling
+├── notebooks/   01_data_audit, 02_eda_stats, 03_modelling, 04_business_layer
 ├── src/         00_to_parquet.py, 01_build_features.py, prep.py
-├── reports/     data_audit.md, eda_findings.md, model_report.md
+├── reports/     data_audit.md, eda_findings.md, model_report.md, business_layer.md, dashboard_data/
 ├── figures/     charts used in the reports
 ├── models/      trained model (joblib)
 └── data/        raw and processed data (git-ignored)
@@ -64,7 +71,7 @@ python src/01_build_features.py
 Then run the notebooks in order (with the working directory set to `notebooks/`). Python 3.10+.
 
 ## Limitations
-No time-based split (dates are relative), approved-applicants-only labels, untuned hyperparameters, anonymised features, and a single lender. See [`reports/model_report.md`](reports/model_report.md).
+No time-based split (dates are relative), approved-applicants-only labels, untuned hyperparameters, anonymised features, illustrative profit/LGD assumptions, and a single lender. Cutoff fairness was audited across gender and age (see [`reports/business_layer.md`](reports/business_layer.md)), though proxy effects remain untested.
 
 ## Tech stack
 Python, DuckDB, pandas, scikit-learn, LightGBM, SHAP, statsmodels, matplotlib.
