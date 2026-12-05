@@ -29,12 +29,13 @@ Kaggle competition: *Home Credit Default Risk* (application tables plus bureau, 
 ![SHAP summary](figures/shap_summary.png)
 
 ## Results
-| Model | CV ROC-AUC | PR-AUC | KS |
+| Model | ROC-AUC (CV / Hold-out) | PR-AUC | KS |
 |---|---|---|---|
 | Logistic regression (all features) | 0.7625 ± 0.0032 | 0.249 | 0.391 |
 | LightGBM (application only) | 0.7666 ± 0.0033 | 0.254 | 0.397 |
 | LightGBM (+ SQL features) | 0.7769 ± 0.0029 | 0.268 | 0.415 |
 | LightGBM (+ SQL, excl. `CODE_GENDER`) | 0.7760 ± 0.0039 | 0.267 | — |
+| **Final model, hold-out (excl. `CODE_GENDER`)** | **0.7749** (95% CI 0.7683–0.7813) | **0.262** | **0.416** |
 
 Full hold-out metrics, calibration, fairness tables, and limitations: [`reports/model_report.md`](reports/model_report.md).
 
@@ -53,7 +54,7 @@ _Add after Step 6: the approval threshold, approval vs default trade-off, and ri
 
 ## Reproduce
 ```text
-git clone [https://github.com/SagarParmar101/home-credit-default-risk.git](https://github.com/SagarParmar101/home-credit-default-risk.git) && cd home-credit-default-risk
+git clone https://github.com/SagarParmar101/home-credit-default-risk.git && cd home-credit-default-risk
 python -m venv .venv && .venv\Scripts\activate
 pip install -r requirements.txt
 kaggle competitions download -c home-credit-default-risk -p data/raw
