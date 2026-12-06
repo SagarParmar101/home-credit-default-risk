@@ -1,5 +1,7 @@
 # Credit Default Risk: from raw relational data to a lending decision
 
+> **Live demo:** https://home-credit-risk-sagar.streamlit.app/ (policy simulator, risk bands, applicant scorer with explanations). Run locally: `streamlit run app/streamlit_app.py`
+
 End-to-end analytics and ML project on the real, anonymised **Home Credit Default Risk** dataset (307k loan applications, 8 relational tables, 50M+ rows). Covers DuckDB SQL feature engineering, statistical EDA, a calibrated and explainable LightGBM model, and a sensitive-feature audit.
 
 **Headline results**
@@ -53,27 +55,29 @@ Full policy analysis, sensitivity grid, risk bands, and limitations: [`reports/b
 
 ## Repo structure
 ```text
+├── app/         streamlit_app.py, requirements.txt
 ├── notebooks/   01_data_audit, 02_eda_stats, 03_modelling, 04_business_layer
-├── src/         00_to_parquet.py, 01_build_features.py, 02_make_submission.py, prep.py
+├── src/         00_to_parquet.py, 01_build_features.py, 02_make_submission.py, 03_make_reference_profile.py, prep.py
 ├── reports/     data_audit.md, eda_findings.md, model_report.md, business_layer.md, dashboard_data/
 ├── figures/     charts used in the reports
-├── models/      trained model (joblib)
+├── models/      trained model (joblib) and reference_profile.json
 └── data/        raw and processed data (git-ignored)
 ```
 
 ## Reproduce
 ```text
-git clone https://github.com/SagarParmar101/home-credit-default-risk.git && cd home-credit-default-risk
+git clone [https://github.com/SagarParmar101/home-credit-default-risk.git](https://github.com/SagarParmar101/home-credit-default-risk.git) && cd home-credit-default-risk
 python -m venv .venv && .venv\Scripts\activate
 pip install -r requirements.txt
 kaggle competitions download -c home-credit-default-risk -p data/raw
 python src/00_to_parquet.py
 python src/01_build_features.py
 ```
+
 Then run the notebooks in order (with the working directory set to `notebooks/`). Python 3.10+.
 
 ## Limitations
 No time-based split (dates are relative), approved-applicants-only labels, untuned hyperparameters, anonymised features, illustrative profit/LGD assumptions, and a single lender. Cutoff fairness was audited across gender and age (see [`reports/business_layer.md`](reports/business_layer.md)), though proxy effects remain untested.
 
 ## Tech stack
-Python, DuckDB, pandas, scikit-learn, LightGBM, SHAP, statsmodels, matplotlib.
+Python, DuckDB, pandas, scikit-learn, LightGBM, SHAP, statsmodels, matplotlib, Streamlit.

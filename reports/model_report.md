@@ -15,6 +15,7 @@
 | LightGBM (+ SQL features) | 0.7769 ± 0.0029 | 0.554 | 0.268 | 0.415 |
 | LightGBM (+ SQL, excl. `CODE_GENDER`) | 0.7760 ± 0.0039 | — | 0.267 | — |
 | **Final model, hold-out (excl. `CODE_GENDER`)** | **0.7749** (95% CI `[0.7683, 0.7813]`) | **0.550** | **0.262** | **0.416** |
+
 A Kaggle late submission of the same specification refit on all labelled rows scored 0.7758 (private) and 0.7787 (public).
 
 Gini, PR-AUC, and KS for the CV models are computed on pooled out-of-fold predictions. The final hold-out ROC-AUC (0.7749) agrees with the CV result (0.7760 ± 0.0039) within ~0.001, well inside fold-to-fold variation, showing no sign of overfitting to the development data. A PR-AUC of 0.262 compares against a random-ranking baseline of 0.081, about 3.2× lift.
@@ -78,4 +79,4 @@ Predicted probabilities track observed default rates closely across deciles (fro
 - **Fairness scope.** Model-stage auditing covered performance parity across gender and age; cutoff-level approval and equal-opportunity gaps at `PD < 0.14` are audited in `reports/business_layer.md`, though indirect proxy effects remain untested.
 
 ## 8. Next steps
-Cost-based approval threshold and risk bands (expected loss), a Power BI dashboard built on aggregated tables, an interactive Streamlit scoring app with SHAP explanations, and a late Kaggle submission as external validation.
+The Streamlit scoring app (live) and the Kaggle late submission (Section 2) are complete. Remaining: a Power BI dashboard on aggregated tables, and an optional no-age variant of the cutoff analysis.
