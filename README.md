@@ -53,6 +53,15 @@ Full hold-out metrics, calibration, fairness tables, and limitations: [`reports/
 
 Full policy analysis, sensitivity grid, risk bands, and limitations: [`reports/business_layer.md`](reports/business_layer.md).
 
+## Power BI dashboard
+Three-page interactive dashboard built on aggregated outputs (no applicant-level data). File: `powerbi/credit_risk_dashboard.pbix`.
+
+![Dashboard walkthrough](figures/powerbi_demo.gif)
+
+| Portfolio overview | Policy simulator |
+|---|---|
+| ![Overview](figures/powerbi_1_overview.png) | ![Policy simulator](figures/powerbi_3_policy.png) |
+
 ## Repo structure
 ```text
 ├── app/         streamlit_app.py, requirements.txt
@@ -60,13 +69,14 @@ Full policy analysis, sensitivity grid, risk bands, and limitations: [`reports/b
 ├── src/         00_to_parquet.py, 01_build_features.py, 02_make_submission.py, 03_make_reference_profile.py, prep.py
 ├── reports/     data_audit.md, eda_findings.md, model_report.md, business_layer.md, dashboard_data/
 ├── figures/     charts used in the reports
+├── powerbi/     credit_risk_dashboard.pbix, credit_theme.json
 ├── models/      trained model (joblib) and reference_profile.json
 └── data/        raw and processed data (git-ignored)
 ```
 
 ## Reproduce
 ```text
-git clone [https://github.com/SagarParmar101/home-credit-default-risk.git](https://github.com/SagarParmar101/home-credit-default-risk.git) && cd home-credit-default-risk
+git clone https://github.com/SagarParmar101/home-credit-default-risk.git && cd home-credit-default-risk
 python -m venv .venv && .venv\Scripts\activate
 pip install -r requirements.txt
 kaggle competitions download -c home-credit-default-risk -p data/raw
@@ -80,4 +90,4 @@ Then run the notebooks in order (with the working directory set to `notebooks/`)
 No time-based split (dates are relative), approved-applicants-only labels, untuned hyperparameters, anonymised features, illustrative profit/LGD assumptions, and a single lender. Cutoff fairness was audited across gender and age (see [`reports/business_layer.md`](reports/business_layer.md)), though proxy effects remain untested.
 
 ## Tech stack
-Python, DuckDB, pandas, scikit-learn, LightGBM, SHAP, statsmodels, matplotlib, Streamlit.
+Python, DuckDB, pandas, scikit-learn, LightGBM, SHAP, statsmodels, matplotlib, Streamlit, Power BI
