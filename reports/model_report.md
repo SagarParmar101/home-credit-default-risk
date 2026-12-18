@@ -79,4 +79,4 @@ Predicted probabilities track observed default rates closely across deciles (fro
 - **Fairness scope.** Model-stage auditing covered performance parity across gender and age; cutoff-level approval and equal-opportunity gaps at `PD < 0.14` are audited in `reports/business_layer.md`, though indirect proxy effects remain untested.
 
 ## 8. Next steps
-The Streamlit scoring app (live) and the Kaggle late submission (Section 2) are complete. Remaining: a Power BI dashboard on aggregated tables, and an optional no-age variant of the cutoff analysis.
+The Streamlit scoring app (live) and the Kaggle late submission (Section 2) are complete. note: the 3-page Power BI dashboard is complete.
